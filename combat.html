@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Set Up Fight · Combat Director</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="fight.js"></script>
+</head>
+<body>
+<header class="masthead"><div class="mark" aria-hidden="true">M</div><div><div class="brand">MERIDIAN INDUSTRIES</div><div class="product">Combat Director</div></div><span class="campaign">The Psychos <span>·</span> Floor 2</span></header>
+<main>
+<div class="gm-tabs" role="tablist" aria-label="GM tools">
+<button type="button" role="tab" id="encounters-tab" aria-selected="true" aria-controls="encounters-panel">Encounters</button>
+<button type="button" role="tab" id="combat-tab" aria-selected="false" aria-controls="combat-panel" tabindex="-1">Combat</button>
+<button type="button" role="tab" id="bestiary-tab" aria-selected="false" aria-controls="bestiary-panel" tabindex="-1">Bestiary</button>
+</div>
+<div class="broadcast-tools"><p id="broadcast-status" role="status">Checking GM sign-in…</p><a href="./session.html">GM sign-in</a><a href="./display.html" target="_blank" rel="noopener">Open iPad display</a></div>
+<div id="encounters-panel" role="tabpanel" aria-labelledby="encounters-tab">
+<div class="panel idle-panel" id="encounters-idle" hidden>
+<h1>Encounters</h1><p class="muted">The current fight is still running.</p>
+<button type="button" id="back-to-combat" class="secondary">Return to Combat</button>
+</div>
+<div id="fight-workspace">
+<div class="page-head"><div><div class="context" id="context">ENCOUNTER SETUP</div><h1 id="title">Set Up Fight</h1><p id="subtitle">Choose combatants and set initiative before starting the fight.</p></div><span class="preview"><i></i> GM view</span></div>
+<section id="turn-strip" class="turn-strip" aria-label="Turn order" hidden>
+<div><span>Current turn</span><strong id="current-turn"></strong></div>
+<div><span>Up next</span><strong id="up-next"></strong></div>
+<div><span>Round</span><strong id="round"></strong></div>
+</section>
+<div class="layout">
+<aside class="panel" aria-label="Add combatants">
+<section id="encounters"><h2>Saved Encounters</h2>
+<form id="save-encounter" class="encounter-form">
+<label>Encounter name<input id="encounter-name" maxlength="80" required placeholder="e.g. The Rust Mite ambush"></label>
+<button type="submit" id="save-encounter-button" class="secondary" disabled>Save Encounter</button>
+</form>
+<div class="encounter-form">
+<label>Saved fight<select id="saved-encounters" disabled><option value="">No saved encounters</option></select></label>
+<button type="button" id="load-encounter" class="secondary" disabled>Load Encounter</button>
+<button type="button" id="delete-encounter" class="secondary encounter-delete" disabled>Delete Encounter</button>
+</div>
+<p id="encounter-status" class="muted" role="status"></p></section>
+<section><h2>Crawlers</h2><p class="muted">Choose who is in this fight.</p><div id="party"></div></section>
+<section><h2 id="add-enemy-title">Add enemies</h2><p class="muted">Choose a sample, a saved enemy, or enter a custom name.</p><div class="add-form"><label>Enemy<select id="template"><option>Rust Mite</option><option>Shale Brute</option><option value="custom">Custom enemy</option><optgroup id="bestiary-enemies" label="Bestiary"></optgroup></select></label><label id="custom-label" hidden>Name<input id="custom" maxlength="60" placeholder="Enemy name"></label><div class="add-fields"><label>Quantity<input id="quantity" type="number" min="1" max="30" value="2"></label><button id="add" class="secondary">Add</button></div>
+<div id="reinforcement-fields" class="add-form" hidden>
+<label>Reinforcement initiative<input id="reinforcement-initiative" type="number" min="-99" max="999" placeholder="Roll automatically"></label>
+<label>Display visibility<select id="reinforcement-visibility"><option>Full</option><option>Limited</option><option>Hidden</option><option>Concealed</option></select></label>
+<p class="muted">Leave initiative blank to roll when they join.</p>
+</div><p class="muted" id="reinforcement-status" role="status"></p></div></section>
+
+</aside>
+<section class="panel initiative" aria-labelledby="initiative-title">
+<div class="panel-head"><div><h2 id="initiative-title">Initiative order</h2><p class="muted" id="summary"></p></div><button id="roll" class="secondary">Roll enemy initiative</button></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Combatant</th><th scope="col">Initiative</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="panel-bottom"><p id="feedback" role="status"></p><span id="undo-status" class="sr-only" role="status"></span><button id="start" class="primary">Start Combat</button><button id="undo-change" class="secondary" hidden disabled>Undo Last Change</button><button id="previous" class="secondary" hidden disabled>Previous Turn</button><button id="next" class="primary" hidden>Next Turn</button><button id="end" class="secondary" hidden>End Combat</button></div>
+</section>
+<aside class="panel inspector" aria-labelledby="detail-title">
+<div id="detail"></div>
+</aside>
+</div>
+</div>
+</div>
+<div id="combat-panel" role="tabpanel" aria-labelledby="combat-tab" hidden>
+<section class="recovery-panel panel" id="recovery-panel" hidden aria-labelledby="recovery-title">
+<div><h2 id="recovery-title">Fight in progress</h2><p id="recovery-summary" class="muted"></p></div>
+<div class="recovery-actions"><button type="button" id="discard-combat" class="secondary">Discard saved fight</button><button type="button" id="resume-combat" class="primary">Resume Combat</button></div>
+</section>
+<p id="recovery-status" class="muted" role="status"></p>
+<div class="panel idle-panel" id="combat-idle">
+<h1>Combat</h1><p class="muted">Start a fight from Encounters.</p>
+<button type="button" id="open-encounters" class="primary">Open Encounters</button>
+</div>
+</div>
+<div id="bestiary-panel" role="tabpanel" aria-labelledby="bestiary-tab" hidden>
+<div class="page-head"><div><h1>Bestiary</h1><p class="muted">Save enemies here, then add them to an encounter or use them as reinforcements.</p></div></div>
+<div class="panel bestiary-editor"><form id="bestiary-form" class="bestiary-form">
+<label class="bestiary-wide">Entry<select id="bestiary-entry"><option value="">New enemy</option></select></label>
+<label>Name<input id="bestiary-name" maxlength="60" required></label>
+<label>Initiative modifier<input id="bestiary-modifier" type="number" min="-99" max="99" value="0" required></label>
+<label>Attacks<textarea id="bestiary-attacks" rows="5" maxlength="2000"></textarea></label>
+<label>Abilities<textarea id="bestiary-abilities" rows="5" maxlength="2000"></textarea></label>
+<label class="bestiary-wide">GM notes<textarea id="bestiary-notes" rows="5" maxlength="3000"></textarea></label>
+<div class="bestiary-wide bestiary-actions"><button type="submit" id="bestiary-save" class="primary" disabled>Save Enemy</button><p id="bestiary-status" class="muted" role="status"></p></div>
+</form></div>
+</div>
+</main>
+</body>
+</html>

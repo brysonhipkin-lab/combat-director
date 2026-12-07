@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Combat Display · Meridian Industries</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="display.mjs"></script>
+</head>
+<body class="display-page">
+<header class="masthead"><div class="mark" aria-hidden="true">M</div><div><div class="brand">MERIDIAN INDUSTRIES</div><div class="product">Combat Display</div></div><span class="campaign">Player view</span><button type="button" id="fullscreen" class="secondary" hidden>Full Screen</button></header>
+<main class="display-main">
+<p id="display-status" role="status">Connecting…</p>
+<p id="fullscreen-status" role="status" hidden></p>
+<div id="display-combat" hidden>
+<div class="display-round" id="display-round"></div>
+<div class="display-turns"><section aria-label="Current turn"><p class="context">CURRENT TURN</p><h1 id="display-current"></h1></section>
+<section aria-label="Up next"><p class="context">UP NEXT</p><h2 id="display-next"></h2></section></div>
+<section class="display-order" aria-labelledby="display-order-title">
+<h2 id="display-order-title">Initiative order</h2>
+<ol id="display-order"></ol>
+<p id="display-empty" hidden>No combatants are visible yet.</p>
+</section>
+</div>
+<h1 id="display-standby">Standby</h1>
+<a class="session-link" href="./session.html">Session Manager</a>
+</main>
+</body>
+</html>
